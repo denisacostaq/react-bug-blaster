@@ -17,7 +17,8 @@ export default function ticketReducer(state, action) {
                     ticket.id === action.payload.id
                       ? action.payload
                       : ticket
-                )
+                ),
+                editingTicket: null
             };
         case 'CLEAR_EDITING_TICKET':
             return {
