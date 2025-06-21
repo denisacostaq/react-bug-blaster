@@ -42,6 +42,10 @@ export default function TicketForm({dispatch, editingTicket}) {
         clearForm();
     }
 
+    const handleCancelEdit = () => {
+        dispatch({type: 'CLEAR_EDITING_TICKET'});
+    };
+
     return (
         <form className='ticket-form' onSubmit={handleSubmit}>
             <div>
@@ -82,6 +86,9 @@ export default function TicketForm({dispatch, editingTicket}) {
                 }
             </fieldset>
             <button type="submit" className="button">Submit</button>
+            {editingTicket && (
+                <button className="button" onClick={handleCancelEdit}>Cancel Edit</button>
+            )}
         </form>
     )
 }
