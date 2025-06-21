@@ -25,6 +25,10 @@ export default function TicketForm({dispatch}) {
             description,
             priority
         };
+        dispatch({
+            type: 'ADD_TICKET',
+            payload: ticketData
+        });
         clearForm();
     }
 
