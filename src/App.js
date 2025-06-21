@@ -2,8 +2,13 @@ import logo from './logo.svg';
 import './App.css';
 import './styles.css';
 import TicketForm from './components/ticket-form.js';
+import ticketReducer from './reducers/ticket-reducer.js';
+import { useReducer } from 'react';
 
 function App() {
+  const initialState = { tickets: [] };
+  const [state, dispatch] = useReducer(ticketReducer, initialState);
+
   return (
     <div className="App">
         <div className='container'>
