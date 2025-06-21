@@ -1,0 +1,48 @@
+import React, { useState } from 'react';
+
+export default function TicketForm() {
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [priority, setPriority] = useState('');
+
+    const priorityLabels = {
+        1: 'Low',
+        2: 'Medium',
+        3: 'High'
+    };
+
+    const clearForm = () => {
+        setTitle('');
+        setDescription('');
+        setPriority('');
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        clearForm();
+    }
+
+    return (
+        <form className='ticket-form' onSubmit={handleSubmit}>
+            <div>
+                <label>Title</label>
+                <input
+                  className="form-input"
+                  type="text"
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}>
+                </input>
+            </div>
+            <div>
+                <label>Description</label>
+                <textarea
+                  className="form-input"
+                  type="text"
+                  value={description}
+                  onChange={e => setDescription(e.target.value)}
+                >
+                </textarea>
+            </div>
+        </form>
+    )
+}
