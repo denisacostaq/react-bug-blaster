@@ -33,6 +33,11 @@ export default function ticketReducer(state, action) {
                     ? null
                     : state.editingTicket
             };
+        case 'SET_SROTING':
+            return {
+                ...state,
+                sortPreference: action.payload
+            }
         default:
             return state;
     }
