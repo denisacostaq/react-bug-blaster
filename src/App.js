@@ -13,7 +13,7 @@ function App() {
     <div className="App">
         <div className='container'>
           <h1>Bug Blaster</h1>
-          <TicketForm/>
+          <TicketForm dispatch={dispatch}/>
         </div>
     </div>
   );
