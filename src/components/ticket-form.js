@@ -1,9 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-export default function TicketForm({dispatch}) {
+export default function TicketForm({dispatch, editingTicket}) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [priority, setPriority] = useState('');
+
+    useEffect(() => {
+        if (editingTicket) {
+            setTitle(editingTicket.title);
+            setDescription(editingTicket.description);
+            setPriority(editingTicket.priority);
+        } else {
+            clearForm();
+        }
+    }, [editingTicket]);
 
     const priorityLabels = {
         1: 'Low',
@@ -26,7 +36,7 @@ export default function TicketForm({dispatch}) {
             priority
         };
         dispatch({
-            type: 'ADD_TICKET',
+            type: editingTicket ? 'UPDATE_TICKET' : 'ADD_TICKET',
             payload: ticketData
         });
         clearForm();
