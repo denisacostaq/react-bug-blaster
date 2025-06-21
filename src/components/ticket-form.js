@@ -43,6 +43,25 @@ export default function TicketForm() {
                 >
                 </textarea>
             </div>
+            <fieldset className='priority-fieldset'>
+                <legend>Priority</legend>
+                {
+                    Object.entries(priorityLabels).map(([value, label]) => (
+                        <label key={value} className='priority-label'>
+                            <input
+                              className='priority-input'
+                              type="radio"
+                              value={value}
+                              checked={priority === value}
+                              onChange={(e) => setPriority(e.target.value)}
+                            >
+                            </input>
+                            {label}
+                        </label>
+                    ))
+                }
+            </fieldset>
+            <button type="submit" className="button">Submit</button>
         </form>
     )
 }
