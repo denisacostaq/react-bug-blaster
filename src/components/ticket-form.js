@@ -30,7 +30,7 @@ export default function TicketForm({dispatch, editingTicket}) {
     const handleSubmit = (e) => {
         e.preventDefault();
         const ticketData = {
-            id: new Date().toISOString(),
+            id: editingTicket ? editingTicket.id : new Date().toISOString(),
             title,
             description,
             priority
